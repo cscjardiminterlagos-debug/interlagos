@@ -2,7 +2,7 @@ const PORTAL_CONFIG = {
   escola: "Colégio Estadual Jardim Interlagos",
   subtitulo: "Central de Acesso Interno • NRE Cascavel / SEED-PR",
   avisoConta:
-    "Para abrir as ferramentas internas sem erro de permissão, utilize o perfil do navegador conectado à sua conta institucional (@escola.pr.gov.br).",
+    "Para abrir as ferramentas internas sem erro de permissão, utilize um perfil do navegador conectado exclusivamente à sua conta institucional.",
   categorias: [
     { id: "todos", rotulo: "Todos os Acessos" },
     { id: "internas", rotulo: "Ferramentas do Colégio" },
@@ -14,7 +14,7 @@ const PORTAL_CONFIG = {
       titulo: "Registros Pedagógicos",
       descricao:
         "Consulta de estudantes por turma ou CGM, histórico de atendimentos pedagógicos, acompanhamento de movimentação e relatório individual.",
-      url: "https://script.google.com/a/macros/nrecascavel.com/s/AKfycbx7RPSaZQRlVAIlkrnkayc9BfydB6nX1RwrGHTv4Cmo5ZcUGeyo8uY5l8Ejup1b7766/exec",
+      url: "https://script.google.com/macros/s/AKfycbzYybPPKaegRkknYkr9d1QTrDQqrwmEnu5a3_fX2u8mGQOKtSpVTSsya_rTx57BM977/exec",
       categoria: "internas",
       badge: "Ferramenta Interna",
       publico: "Pedagogos, Direção e Secretaria",
@@ -26,7 +26,7 @@ const PORTAL_CONFIG = {
       titulo: "Conselho de Classe",
       descricao:
         "Lançamento colegiado por turma, registro de habilidades e emissão padronizada de relatórios em PDF para arquivo escolar.",
-      url: "https://script.google.com/macros/s/AKfycbzYybPPKaegRkknYkr9d1QTrDQqrwmEnu5a3_fX2u8mGQOKtSpVTSsya_rTx57BM977/exec",
+      url: "https://script.google.com/a/macros/nrecascavel.com/s/AKfycbx7RPSaZQRlVAIlkrnkayc9BfydB6nX1RwrGHTv4Cmo5ZcUGeyo8uY5l8Ejup1b7766/exec",
       categoria: "internas",
       badge: "Ferramenta Interna",
       publico: "Docentes e Equipe Pedagógica",
