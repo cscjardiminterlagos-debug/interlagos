@@ -34,6 +34,18 @@ const PORTAL_CONFIG = {
       ativo: true
     },
     {
+      slug: "grade",
+      titulo: "Grade Horária",
+      descricao:
+        "Consulta de horários de aulas por turma, turno e docente, organização de ensalamento e distribuição semanal.",
+      url: "https://grade-horaria-vert.vercel.app/",
+      categoria: "internas",
+      badge: "Ferramenta Interna",
+      publico: "Docentes, Pedagogos e Secretaria",
+      icone: "clipboard",
+      ativo: true
+    },
+    {
       slug: "eduanalytics",
       titulo: "EduAnalytics",
       descricao:
