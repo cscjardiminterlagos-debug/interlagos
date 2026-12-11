@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Central de Sistemas | Colégio Estadual Jardim Interlagos</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --border: #e2e8f0;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --internal-bg: #ecfdf5;
+      --internal-text: #065f46;
+      --internal-border: #a7f3d0;
+      --official-bg: #eff6ff;
+      --official-text: #1e40af;
+      --official-border: #bfdbfe;
+      --pending-bg: #fffbeb;
+      --pending-text: #92400e;
+      --pending-border: #fde68a;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 2.25rem 1.25rem 2.75rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .school-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-top: 0.35rem;
+    }
+
+    .notice-bar {
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: var(--radius);
+      padding: 0.85rem 1.1rem;
+      font-size: 0.875rem;
+      margin-top: -1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .controls {
+      margin: 1.75rem 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: #94a3b8;
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 360px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.6rem 2.4rem 0.6rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-hint {
+      position: absolute;
+      right: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.75rem;
+      color: #94a3b8;
+      border: 1px solid var(--border);
+      padding: 0.05rem 0.4rem;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover:not(.card-disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: #93c5fd;
+    }
+
+    .card-disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+      background: var(--surface-muted);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5f9;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-internal {
+      background: var(--internal-bg);
+      color: var(--internal-text);
+      border-color: var(--internal-border);
+    }
+
+    .badge-official {
+      background: var(--official-bg);
+      color: var(--official-text);
+      border-color: var(--official-border);
+    }
+
+    .badge-pending {
+      background: var(--pending-bg);
+      color: var(--pending-text);
+      border-color: var(--pending-border);
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+    }
+
+    .card-footer {
+      padding-top: 0.85rem;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .action-label {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .card-disabled .action-label {
+      color: #94a3b8;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-secondary);
+    }
+
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <span class="school-tag">Acesso Interno da Equipe</span>
+          <h1 id="school-name">Colégio Estadual Jardim Interlagos</h1>
+          <p class="subtitle" id="school-subtitle">Central de Acesso Interno • NRE Cascavel / SEED-PR</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 0 1.25rem;">
+    <div class="notice-bar" role="status">
+      <strong>Atenção ao login:</strong>
+      <span id="account-notice"></span>
+    </div>
+
+    <section class="controls" aria-label="Filtros de sistemas">
+      <div class="tabs" id="category-tabs"></div>
+      <div class="search-box">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar plataforma ou tarefa..."
+          aria-label="Buscar plataforma ou tarefa"
+        />
+        <span class="search-hint">/</span>
+      </div>
+    </section>
+
+    <section class="grid" id="cards-grid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Colégio Estadual Jardim Interlagos • Cascavel, Paraná</span>
+      <span>Diretório interno de sistemas e portais educacionais</span>
+    </div>
+  </footer>
+
+  <script src="links.js"></script>
+  <script>
+    const ICONS = {
+      folder: '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>',
+      clipboard: '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>',
+      chart: '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>',
+      book: '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+      database: '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>',
+      file: '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>',
+      user: '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      globe: '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+    };
+
+    let activeCategory = "todos";
+    let searchTerm = "";
+
+    function init() {
+      document.getElementById("school-name").textContent = PORTAL_CONFIG.escola;
+      document.getElementById("school-subtitle").textContent = PORTAL_CONFIG.subtitulo;
+      document.getElementById("account-notice").textContent = PORTAL_CONFIG.avisoConta;
+
+      renderTabs();
+      renderCards();
+
+      const searchInput = document.getElementById("search-input");
+      searchInput.addEventListener("input", (event) => {
+        searchTerm = event.target.value.trim().toLowerCase();
+        renderCards();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "/" && document.activeElement !== searchInput) {
+          event.preventDefault();
+          searchInput.focus();
+        }
+      });
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById("category-tabs");
+      tabsContainer.innerHTML = PORTAL_CONFIG.categorias
+        .map(
+          (cat) => `
+          <button
+            type="button"
+            class="tab-btn ${cat.id === activeCategory ? "active" : ""}"
+            data-category="${cat.id}"
+          >
+            ${cat.rotulo}
+          </button>
+        `
+        )
+        .join("");
+
+      tabsContainer.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          renderTabs();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+
+      const filtered = PORTAL_CONFIG.links.filter((item) => {
+        const matchesCat = activeCategory === "todos" || item.categoria === activeCategory;
+        const haystack = `${item.titulo} ${item.descricao} ${item.publico}`.toLowerCase();
+        const matchesText = !searchTerm || haystack.includes(searchTerm);
+        return matchesCat && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            Nenhuma plataforma encontrada para o filtro atual. Limpe a busca ou selecione outra categoria.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const isDisabled = item.ativo === false;
+          let badgeClass = "badge-official";
+          if (isDisabled) {
+            badgeClass = "badge-pending";
+          } else if (item.categoria === "internas") {
+            badgeClass = "badge-internal";
+          }
+
+          const tagName = isDisabled ? "div" : "a";
+          const linkAttrs = isDisabled
+            ? 'aria-disabled="true"'
+            : `href="${item.url}" target="_blank" rel="noopener noreferrer"`;
+
+          return `
+            <${tagName} class="card ${isDisabled ? "card-disabled" : ""}" ${linkAttrs}>
+              <div>
+                <div class="card-header">
+                  <div class="icon-wrap">${ICONS[item.icone] || ICONS.globe}</div>
+                  <span class="badge ${badgeClass}">${item.badge}</span>
+                </div>
+                <h2 class="card-title">${item.titulo}</h2>
+                <p class="card-desc">${item.descricao}</p>
+              </div>
+              <div class="card-footer">
+                <span>${item.publico}</span>
+                <span class="action-label">${isDisabled ? "Em breve" : "Acessar →"}</span>
+              </div>
+            </${tagName}>
+          `;
+        })
+        .join("");
+    }
+
+    init();
+  </script>
+</body>
+</html>
