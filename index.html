@@ -9,21 +9,16 @@
     :root {
       --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-muted: #f8fafc;
       --text-main: #0f172a;
       --text-secondary: #475569;
       --border: #e2e8f0;
       --primary: #1e3a8a;
-      --primary-hover: #172554;
       --internal-bg: #ecfdf5;
       --internal-text: #065f46;
       --internal-border: #a7f3d0;
       --official-bg: #eff6ff;
       --official-text: #1e40af;
       --official-border: #bfdbfe;
-      --pending-bg: #fffbeb;
-      --pending-text: #92400e;
-      --pending-border: #fde68a;
       --radius: 12px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
       --shadow-hover: 0 10px 20px rgba(15, 23, 42, 0.08);
@@ -55,14 +50,6 @@
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-    }
-
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
     }
 
     .school-tag {
@@ -156,7 +143,6 @@
       font-size: 0.9rem;
       color: var(--text-main);
       outline: none;
-      transition: border-color 0.15s ease;
     }
 
     .search-box input:focus {
@@ -192,21 +178,19 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      text-decoration: none;
-      color: inherit;
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
-    .card:hover:not(.card-disabled) {
+    .card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-hover);
       border-color: #93c5fd;
     }
 
-    .card-disabled {
-      opacity: 0.72;
-      cursor: not-allowed;
-      background: var(--surface-muted);
+    .card-link-area {
+      text-decoration: none;
+      color: inherit;
+      display: block;
     }
 
     .card-header {
@@ -249,12 +233,6 @@
       border-color: var(--official-border);
     }
 
-    .badge-pending {
-      background: var(--pending-bg);
-      color: var(--pending-text);
-      border-color: var(--pending-border);
-    }
-
     .card-title {
       font-size: 1.08rem;
       font-weight: 700;
@@ -274,17 +252,37 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
       font-size: 0.8rem;
       color: var(--text-secondary);
     }
 
-    .action-label {
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .copy-btn {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 0.22rem 0.5rem;
+      font-size: 0.74rem;
       font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--primary);
       color: var(--primary);
     }
 
-    .card-disabled .action-label {
-      color: #94a3b8;
+    .action-link {
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
     }
 
     .empty-state {
@@ -317,20 +315,16 @@
 <body>
   <header>
     <div class="container">
-      <div class="header-top">
-        <div>
-          <span class="school-tag">Acesso Interno da Equipe</span>
-          <h1 id="school-name">Colégio Estadual Jardim Interlagos</h1>
-          <p class="subtitle" id="school-subtitle">Central de Acesso Interno • NRE Cascavel / SEED-PR</p>
-        </div>
-      </div>
+      <span class="school-tag">Acesso Interno da Equipe</span>
+      <h1>Colégio Estadual Jardim Interlagos</h1>
+      <p class="subtitle">Central de Acesso Interno • NRE Cascavel / SEED-PR</p>
     </div>
   </header>
 
   <main class="container" style="padding: 0 1.25rem;">
     <div class="notice-bar" role="status">
       <strong>Atenção ao login:</strong>
-      <span id="account-notice"></span>
+      <span>Para abrir as ferramentas internas sem erro de permissão, utilize um perfil do navegador conectado exclusivamente à sua conta institucional.</span>
     </div>
 
     <section class="controls" aria-label="Filtros de sistemas">
@@ -356,8 +350,171 @@
     </div>
   </footer>
 
-  <script src="links.js"></script>
   <script>
+    // =========================================================================
+    // ÁREA DE EDIÇÃO DE LINKS
+    // Para adicionar um novo link, copie um bloco entre { e }, cole abaixo
+    // e altere titulo, descricao, url e categoria ("internas" ou "oficiais").
+    // =========================================================================
+    const LINKS = [
+      {
+        atalho: "registros",
+        titulo: "Registros Pedagógicos",
+        descricao: "Consulta de estudantes por turma ou CGM, histórico de atendimentos pedagógicos, acompanhamento de movimentação e relatório individual.",
+        url: "https://script.google.com/macros/s/AKfycbzYybPPKaegRkknYkr9d1QTrDQqrwmEnu5a3_fX2u8mGQOKtSpVTSsya_rTx57BM977/exec",
+        categoria: "internas",
+        badge: "Ferramenta Interna",
+        publico: "Pedagogos, Direção e Secretaria",
+        icone: "folder"
+      },
+      {
+        atalho: "conselho",
+        titulo: "Conselho de Classe",
+        descricao: "Lançamento colegiado por turma, registro de habilidades e emissão padronizada de relatórios em PDF para arquivo escolar.",
+        url: "https://script.google.com/a/macros/nrecascavel.com/s/AKfycbx7RPSaZQRlVAIlkrnkayc9BfydB6nX1RwrGHTv4Cmo5ZcUGeyo8uY5l8Ejup1b7766/exec",
+        categoria: "internas",
+        badge: "Ferramenta Interna",
+        publico: "Docentes e Equipe Pedagógica",
+        icone: "clipboard"
+      },
+      {
+        atalho: "grade",
+        titulo: "Grade Horária",
+        descricao: "Consulta de horários de aulas por turma, turno e docente, organização de ensalamento e distribuição semanal.",
+        url: "https://grade-horaria-vert.vercel.app/",
+        categoria: "internas",
+        badge: "Ferramenta Interna",
+        publico: "Docentes, Pedagogos e Secretaria",
+        icone: "clipboard"
+      },
+      {
+        atalho: "eduanalytics",
+        titulo: "EduAnalytics",
+        descricao: "Painel analítico de frequência escolar, pendências documentais de matrícula e alertas de distorção idade-série.",
+        url: "https://eduanalytics-seven.vercel.app/#painel",
+        categoria: "internas",
+        badge: "Ferramenta Interna",
+        publico: "Secretaria e Gestão",
+        icone: "chart"
+      },
+      {
+        titulo: "Quadro Trello: Links e Contatos",
+        descricao: "Mural interno de apoio com contatos úteis, fluxos administrativos e referências rápidas da equipe.",
+        url: "https://trello.com/b/YhJdhGkr/links-contatos-etc",
+        categoria: "internas",
+        badge: "Apoio Interno",
+        publico: "Equipe Administrativa",
+        icone: "folder"
+      },
+      {
+        atalho: "bi",
+        titulo: "Painel Power BI (Indicadores SEED)",
+        descricao: "Relatório gerencial com indicadores oficiais de acompanhamento escolar e monitoramento de rede.",
+        url: "https://app.powerbi.com/groups/me/apps/f3715900-27a9-4fa4-8abc-62f80b5c13a2/reports/7a6a70bc-28bc-4f1d-849a-8ce9857c2370/ReportSection5894a1419d674401e467?ctid=669bb212-e11d-492f-aca0-09df4fa225ad&experience=power-bi",
+        categoria: "oficiais",
+        badge: "Portal Oficial",
+        publico: "Direção e Equipe Pedagógica",
+        icone: "chart"
+      },
+      {
+        titulo: "SERE (Registro Escolar)",
+        descricao: "Gestão de matrículas, enturmação, histórico escolar, documentação oficial e movimentação de estudantes.",
+        url: "https://www.sere.pr.gov.br/sere/",
+        categoria: "oficiais",
+        badge: "Portal Oficial",
+        publico: "Secretaria Escolar",
+        icone: "database"
+      },
+      {
+        titulo: "Registro de Frequência SEED",
+        descricao: "Acompanhamento oficial de frequência escolar integrado à base estadual via Central de Autenticação.",
+        url: "https://registrofrequenciaseed.paas.pr.gov.br",
+        categoria: "oficiais",
+        badge: "Portal Oficial",
+        publico: "Secretaria e Pedagogos",
+        icone: "clipboard"
+      },
+      {
+        titulo: "Sistema Presença (MEC)",
+        descricao: "Registro e acompanhamento nacional de frequência escolar para estudantes vinculados a programas sociais.",
+        url: "https://presenca.mec.gov.br/seb/registra-frequencia-escola",
+        categoria: "oficiais",
+        badge: "Portal Oficial",
+        publico: "Secretaria Escolar",
+        icone: "book"
+      },
+      {
+        titulo: "GMSE (Merenda Escolar)",
+        descricao: "Gestão da alimentação escolar, controle de estoque de gêneros alimentícios e prestação de contas.",
+        url: "https://gmse.paas.pr.gov.br",
+        categoria: "oficiais",
+        badge: "Portal Oficial",
+        publico: "Direção e Administrativo",
+        icone: "folder"
+      },
+      {
+        titulo: "GPM (Patrimônio e Materiais)",
+        descricao: "Controle patrimonial, inventário de bens móveis, transferências e baixas de equipamentos da unidade.",
+        url: "https://www.gpm.pr.gov.br",
+        categoria: "oficiais",
+        badge: "Portal Oficial",
+        publico: "Direção e Secretaria",
+        icone: "database"
+      },
+      {
+        titulo: "RH-SEED",
+        descricao: "Gestão de recursos humanos, suprimento, distribuição de aulas e consulta funcional da rede estadual.",
+        url: "https://rhseed.pr.gov.br/rhseed",
+        categoria: "oficiais",
+        badge: "Portal Oficial",
+        publico: "Direção e Secretaria",
+        icone: "user"
+      },
+      {
+        titulo: "Exame Online SEED (Administrativo)",
+        descricao: "Módulo administrativo de exames de equivalência, inscrições, agendamentos e lançamento de resultados.",
+        url: "http://www.exames.adm.seed.pr.gov.br/exame-online-seed-adm",
+        categoria: "oficiais",
+        badge: "Portal Oficial",
+        publico: "Secretaria Escolar",
+        icone: "file"
+      },
+      {
+        titulo: "e-Protocolo Paraná",
+        descricao: "Abertura, tramitação e despacho de processos administrativos digitais do Estado do Paraná.",
+        url: "https://www.eprotocolo.pr.gov.br",
+        categoria: "oficiais",
+        badge: "Portal Oficial",
+        publico: "Servidores e Secretaria",
+        icone: "file"
+      },
+      {
+        titulo: "Educacenso (INEP)",
+        descricao: "Declaração anual do Censo Escolar da Educação Básica, conferência de matrículas e situação final.",
+        url: "https://educacenso.inep.gov.br/",
+        categoria: "oficiais",
+        badge: "Portal Oficial",
+        publico: "Secretaria Escolar",
+        icone: "globe"
+      }
+    ];
+
+    // Redirecionamento direto via link curto (exemplo: ?ir=conselho)
+    const params = new URLSearchParams(window.location.search);
+    const atalhoSolicitado = params.get("ir");
+    if (atalhoSolicitado) {
+      const encontrado = LINKS.find((item) => item.atalho === atalhoSolicitado.toLowerCase());
+      if (encontrado && encontrado.url) {
+        window.location.replace(encontrado.url);
+      }
+    }
+
+    const CATEGORIAS = [
+      { id: "todos", rotulo: "Todos os Acessos" },
+      { id: "internas", rotulo: "Ferramentas do Colégio" },
+      { id: "oficiais", rotulo: "Portais Oficiais SEED e MEC" }
+    ];
+
     const ICONS = {
       folder: '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>',
       clipboard: '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>',
@@ -372,33 +529,10 @@
     let activeCategory = "todos";
     let searchTerm = "";
 
-    function init() {
-      document.getElementById("school-name").textContent = PORTAL_CONFIG.escola;
-      document.getElementById("school-subtitle").textContent = PORTAL_CONFIG.subtitulo;
-      document.getElementById("account-notice").textContent = PORTAL_CONFIG.avisoConta;
-
-      renderTabs();
-      renderCards();
-
-      const searchInput = document.getElementById("search-input");
-      searchInput.addEventListener("input", (event) => {
-        searchTerm = event.target.value.trim().toLowerCase();
-        renderCards();
-      });
-
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "/" && document.activeElement !== searchInput) {
-          event.preventDefault();
-          searchInput.focus();
-        }
-      });
-    }
-
     function renderTabs() {
       const tabsContainer = document.getElementById("category-tabs");
-      tabsContainer.innerHTML = PORTAL_CONFIG.categorias
-        .map(
-          (cat) => `
+      tabsContainer.innerHTML = CATEGORIAS.map(
+        (cat) => `
           <button
             type="button"
             class="tab-btn ${cat.id === activeCategory ? "active" : ""}"
@@ -407,8 +541,7 @@
             ${cat.rotulo}
           </button>
         `
-        )
-        .join("");
+      ).join("");
 
       tabsContainer.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -419,17 +552,29 @@
       });
     }
 
+    function copiarAtalho(atalho, botao) {
+      const urlBase = window.location.origin + window.location.pathname;
+      const linkCurto = `${urlBase}?ir=${atalho}`;
+      navigator.clipboard.writeText(linkCurto).then(() => {
+        const textoOriginal = botao.textContent;
+        botao.textContent = "Copiado";
+        setTimeout(() => {
+          botao.textContent = textoOriginal;
+        }, 1600);
+      });
+    }
+
     function renderCards() {
       const grid = document.getElementById("cards-grid");
 
-      const filtered = PORTAL_CONFIG.links.filter((item) => {
-        const matchesCat = activeCategory === "todos" || item.categoria === activeCategory;
-        const haystack = `${item.titulo} ${item.descricao} ${item.publico}`.toLowerCase();
-        const matchesText = !searchTerm || haystack.includes(searchTerm);
-        return matchesCat && matchesText;
+      const filtrados = LINKS.filter((item) => {
+        const bateCategoria = activeCategory === "todos" || item.categoria === activeCategory;
+        const textoBusca = `${item.titulo} ${item.descricao} ${item.publico}`.toLowerCase();
+        const bateTexto = !searchTerm || textoBusca.includes(searchTerm);
+        return bateCategoria && bateTexto;
       });
 
-      if (filtered.length === 0) {
+      if (filtrados.length === 0) {
         grid.innerHTML = `
           <div class="empty-state">
             Nenhuma plataforma encontrada para o filtro atual. Limpe a busca ou selecione outra categoria.
@@ -438,42 +583,51 @@
         return;
       }
 
-      grid.innerHTML = filtered
+      grid.innerHTML = filtrados
         .map((item) => {
-          const isDisabled = item.ativo === false;
-          let badgeClass = "badge-official";
-          if (isDisabled) {
-            badgeClass = "badge-pending";
-          } else if (item.categoria === "internas") {
-            badgeClass = "badge-internal";
-          }
-
-          const tagName = isDisabled ? "div" : "a";
-          const linkAttrs = isDisabled
-            ? 'aria-disabled="true"'
-            : `href="${item.url}" target="_blank" rel="noopener noreferrer"`;
+          const badgeClass = item.categoria === "internas" ? "badge-internal" : "badge-official";
+          const botaoAtalho = item.atalho
+            ? `<button type="button" class="copy-btn" onclick="copiarAtalho('${item.atalho}', this)" title="Copiar link de acesso direto">Copiar atalho</button>`
+            : "";
 
           return `
-            <${tagName} class="card ${isDisabled ? "card-disabled" : ""}" ${linkAttrs}>
-              <div>
+            <article class="card">
+              <a class="card-link-area" href="${item.url}" target="_blank" rel="noopener noreferrer">
                 <div class="card-header">
                   <div class="icon-wrap">${ICONS[item.icone] || ICONS.globe}</div>
                   <span class="badge ${badgeClass}">${item.badge}</span>
                 </div>
                 <h2 class="card-title">${item.titulo}</h2>
                 <p class="card-desc">${item.descricao}</p>
-              </div>
+              </a>
               <div class="card-footer">
                 <span>${item.publico}</span>
-                <span class="action-label">${isDisabled ? "Em breve" : "Acessar →"}</span>
+                <div class="footer-actions">
+                  ${botaoAtalho}
+                  <a class="action-link" href="${item.url}" target="_blank" rel="noopener noreferrer">Acessar →</a>
+                </div>
               </div>
-            </${tagName}>
+            </article>
           `;
         })
         .join("");
     }
 
-    init();
+    renderTabs();
+    renderCards();
+
+    const searchInput = document.getElementById("search-input");
+    searchInput.addEventListener("input", (event) => {
+      searchTerm = event.target.value.trim().toLowerCase();
+      renderCards();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "/" && document.activeElement !== searchInput) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    });
   </script>
 </body>
 </html>
