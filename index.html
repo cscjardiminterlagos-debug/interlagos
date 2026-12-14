@@ -351,11 +351,6 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // ÁREA DE EDIÇÃO DE LINKS
-    // Para adicionar um novo link, copie um bloco entre { e }, cole abaixo
-    // e altere titulo, descricao, url e categoria ("internas" ou "oficiais").
-    // =========================================================================
     const LINKS = [
       {
         atalho: "registros",
@@ -376,6 +371,16 @@
         badge: "Ferramenta Interna",
         publico: "Docentes e Equipe Pedagógica",
         icone: "clipboard"
+      },
+      {
+        atalho: "servidores",
+        titulo: "Consulta de Servidores e Assinaturas",
+        descricao: "Consulta rápida de servidores por setor, cargo ou turno e geração de listas de assinatura filtradas para reuniões e registros.",
+        url: "https://script.google.com/a/macros/nrecascavel.com/s/AKfycbwddmNKxHl1bKCmFG1LiwCM-vvLm5HsiDFRh2uisylsEu89tXVLBbbczV692-7nFnEPDQ/exec",
+        categoria: "internas",
+        badge: "Ferramenta Interna",
+        publico: "Secretaria e Direção",
+        icone: "user"
       },
       {
         atalho: "grade",
@@ -444,12 +449,12 @@
         icone: "book"
       },
       {
-        titulo: "GMSE (Merenda Escolar)",
-        descricao: "Gestão da alimentação escolar, controle de estoque de gêneros alimentícios e prestação de contas.",
+        titulo: "GMSE (Solicitação de Bens Móveis)",
+        descricao: "Sistema estadual para solicitação, movimentação e acompanhamento de bens móveis e equipamentos da unidade escolar.",
         url: "https://gmse.paas.pr.gov.br",
         categoria: "oficiais",
         badge: "Portal Oficial",
-        publico: "Direção e Administrativo",
+        publico: "Direção e Secretaria",
         icone: "folder"
       },
       {
@@ -499,7 +504,6 @@
       }
     ];
 
-    // Redirecionamento direto via link curto (exemplo: ?ir=conselho)
     const params = new URLSearchParams(window.location.search);
     const atalhoSolicitado = params.get("ir");
     if (atalhoSolicitado) {
